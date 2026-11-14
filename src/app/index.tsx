@@ -1,6 +1,6 @@
 import { Redirect } from "expo-router";
 
-export default function RootIndex() {
-    // Memaksa halaman utama langsung masuk ke grup tab navbar bawah
-    return <Redirect href="/(tabs)" />;
+export default function Index() {
+  // Saat aplikasi pertama kali dibuka, langsung arahkan ke layar Login
+  return <Redirect href="/login" />;
 }
