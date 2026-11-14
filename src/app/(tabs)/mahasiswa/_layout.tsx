@@ -1,102 +1,33 @@
-import { Ionicons } from "@expo/vector-icons";
-import { Tabs } from "expo-router";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { MahasiswaProvider } from "@/context/MahasiswaContext";
+import { TopTabs } from "expo-router/js-top-tabs";
 
-export default function TabLayout() {
-  const insets = useSafeAreaInsets();
-
+export default function MahasiswaTopTabsLayout() {
   return (
-    <Tabs
-      screenOptions={{
-        // 1. Warna saat menu dipilih (Aktif)
-        tabBarActiveTintColor: "#072deb",
-        // 2. Warna saat menu tidak dipilih (Tidak Aktif)
-        tabBarInactiveTintColor: "#94a3b8",
-        // 3. Penataan gaya fisik bilah Tab Bar bawah
-        // 3. Penataan gaya fisik bilah Tab Bar bawah
-        tabBarStyle: {
-          backgroundColor: "#ffffff",
-          borderTopWidth: 1,
-          borderTopColor: "#e2e8f0",
-          height: 60,         // Biarkan angka statis tanpa absolute
-          paddingBottom: 8,
-          paddingTop: 6,
-          // HAPUS BARIS POSITION ABSOLUTE, BOTTOM, LEFT, RIGHT DI SINI!
-        },
-
-
-
-        // 4. Gaya label teks di bawah ikon
-        tabBarLabelStyle: {
-          fontSize: 11,
-          fontWeight: "600",
-        },
-        // 5. Konfigurasi Header atas bawaan halaman
-        headerStyle: {
-          backgroundColor: "#072deb",
-        },
-        headerTintColor: "#ffffff",
-        headerTitleAlign: "center",
-      }}
-    >
-      {/* Tab 1: Beranda */}
-      <Tabs.Screen
-        name="index"
-        options={{
-          title: "Beranda",
-          tabBarIcon: ({ color, focused }) => (
-            <Ionicons
-              name={focused ? "home" : "home-outline"}
-              size={22}
-              color={color as string}
-            />
-          ),
+    <MahasiswaProvider>
+      <TopTabs
+        screenOptions={{
+          tabBarActiveTintColor: "#072deb",
+          tabBarInactiveTintColor: "#64748b",
+          tabBarIndicatorStyle: {
+            backgroundColor: "#072deb",
+            height: 3,
+          },
+          tabBarLabelStyle: {
+            fontSize: 13,
+            fontWeight: "bold",
+            textTransform: "none",
+          },
+          tabBarStyle: {
+            backgroundColor: "#ffffff",
+            elevation: 2,
+            shadowOpacity: 0.08,
+          },
         }}
-      />
-      {/* Tab 2: Mahasiswa */}
-      <Tabs.Screen
-        name="mahasiswa"
-        options={{
-          title: "Mahasiswa",
-          tabBarIcon: ({ color, focused }) => (
-            <Ionicons
-              name={focused ? "people" : "people-outline"}
-              size={22}
-              color={color as string}
-            />
-          ),
-        }}
-      />
-      {/* Tab 3: Profil */}
-      <Tabs.Screen
-        name="profil"
-        options={{
-          title: "Profil",
-          tabBarIcon: ({ color, focused }) => (
-            <Ionicons
-              name={focused ? "person" : "person-outline"}
-              size={22}
-              color={color as string}
-            />
-          ),
-        }}
-      />
-
-      {/* Tab 4: Pengaturan */}
-      <Tabs.Screen
-        name="pengaturan"
-        options={{
-          title: "Pengaturan",
-          tabBarIcon: ({ color, focused }) => (
-            <Ionicons
-              name={focused ? "settings" : "settings-outline"}
-              size={22}
-              color={color as string}
-            />
-          ),
-        }}
-      />
-
-    </Tabs>
+      >
+        <TopTabs.Screen name="index" options={{ title: "Data" }} />
+        <TopTabs.Screen name="input" options={{ title: "Input" }} />
+        <TopTabs.Screen name="report" options={{ title: "Report" }} />
+      </TopTabs>
+    </MahasiswaProvider>
   );
 }

@@ -19,7 +19,9 @@ export default function TabLayout() {
           fontSize: 11,
           fontWeight: "600",
         },
-        headerStyle: { backgroundColor: "#072deb" },
+        headerStyle: {
+          backgroundColor: "#072deb",
+        },
         headerTintColor: "#ffffff",
         headerTitleAlign: "center",
       }}
@@ -28,40 +30,36 @@ export default function TabLayout() {
         name="index"
         options={{
           title: "Beranda",
-          tabBarIcon: ({ color, focused }: { color: string; focused: boolean }) => (
-            <Ionicons name={focused ? "home" : "home-outline"} size={22} color={color} />
+          tabBarIcon: ({ color, focused }) => (
+            <Ionicons name={focused ? "home" : "home-outline"} size={22} color={color as string} />
           ),
-
         }}
       />
       <Tabs.Screen
         name="mahasiswa"
         options={{
           title: "Mahasiswa",
-          tabBarIcon: ({ color, focused }: { color: string; focused: boolean }) => (
-            <Ionicons name={focused ? "people" : "people-outline"} size={22} color={color} />
+          tabBarIcon: ({ color, focused }) => (
+            <Ionicons name={focused ? "people" : "people-outline"} size={22} color={color as string} />
           ),
-
         }}
       />
       <Tabs.Screen
         name="profil"
         options={{
           title: "Profil",
-          tabBarIcon: ({ color, focused }: { color: string; focused: boolean }) => (
-            <Ionicons name={focused ? "person" : "person-outline"} size={22} color={color} />
+          tabBarIcon: ({ color, focused }) => (
+            <Ionicons name={focused ? "person" : "person-outline"} size={22} color={color as string} />
           ),
-
         }}
       />
       <Tabs.Screen
         name="pengaturan"
         options={{
           title: "Pengaturan",
-          tabBarIcon: ({ color, focused }: { color: string; focused: boolean }) => (
-            <Ionicons name={focused ? "settings" : "settings-outline"} size={22} color={color} />
+          tabBarIcon: ({ color, focused }) => (
+            <Ionicons name={focused ? "settings" : "settings-outline"} size={22} color={color as string} />
           ),
-
         }}
       />
     </Tabs>
